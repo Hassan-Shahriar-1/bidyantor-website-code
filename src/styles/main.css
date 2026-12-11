@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #06204E;
+  --color-brand-navy-soft: #0E2F6B;
+  --color-brand-blue: #0070D0;
+  --color-brand-blue-hover: #005BB0;
+  --color-brand-blue-soft: #EAF4FF;
+  --color-brand-blue-border: #C8E0F8;
+  --color-brand-green: #3AB500;
+  --color-brand-green-text: #238200;
+  --color-brand-green-soft: #EDF9E8;
+  --color-brand-cyan: #00A4F8;
+  --color-brand-cyan-text: #0369A1;
+  --color-brand-cyan-soft: #E6F6FF;
+  --color-brand-amber: #F5B000;
+  --color-brand-amber-text: #9A6700;
+  --color-brand-amber-soft: #FEF7E0;
+  --color-brand-violet: #9646CF;
+  --color-brand-violet-text: #7E22CE;
+  --color-brand-violet-soft: #F5ECFC;
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-bangla: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #0F172A;
+    background-color: #FFFFFF;
+  }
+
+  html[lang="bn"] {
+    font-family: var(--font-bangla);
+    line-height: 1.65;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4 {
+    font-family: var(--font-bangla);
+    line-height: 1.35;
+  }
+
+  html[lang="en"] h1,
+  html[lang="en"] h2,
+  html[lang="en"] h3,
+  html[lang="en"] h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Restrained feature-focused transitions only */
+.feature-panel-enter-active,
+.feature-panel-leave-active {
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.feature-panel-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.feature-panel-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@keyframes subtleBarGrow {
+  from {
+    transform: scaleX(0.25);
+    opacity: 0.65;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-feature-bar {
+  transform-origin: left center;
+  animation: subtleBarGrow 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .feature-panel-enter-active,
+  .feature-panel-leave-active {
+    transition: none;
+  }
+  .animate-feature-bar {
+    animation: none;
+  }
+}

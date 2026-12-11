@@ -1,0 +1,563 @@
+{
+  "brand": {
+    "name": "Bidyantor",
+    "tagline": "Smart School Management SaaS",
+    "logoAlt": "Bidyantor School Management Software Logo"
+  },
+  "meta": {
+    "titles": {
+      "home": "Bidyantor — All-in-One School Management SaaS",
+      "features": "Features & Modules — Bidyantor School Management SaaS",
+      "pricing": "Pricing Plans — Bidyantor School Management SaaS",
+      "contact": "Book a Free Demo & Contact — Bidyantor",
+      "notFound": "Page Not Found — Bidyantor"
+    },
+    "descriptions": {
+      "home": "Manage admissions, attendance, bKash/Nagad fee collection, NCTB results, and parent communication in one modern cloud platform.",
+      "features": "Explore 12+ integrated school management modules built for schools, colleges, madrasas, and coaching centers.",
+      "pricing": "Simple, transparent monthly and yearly plans for institutions of every size with free onboarding.",
+      "contact": "Schedule a live personalized walkthrough of Bidyantor or reach our team on WhatsApp, phone, or email.",
+      "notFound": "The page you requested could not be found."
+    }
+  },
+  "nav": {
+    "skipToContent": "Skip to main content",
+    "home": "Home",
+    "features": "Features",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "bookDemo": "Book Free Demo",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "mainNavigation": "Main navigation",
+    "languageSwitcher": "Switch website language",
+    "english": "EN",
+    "bangla": "বাংলা"
+  },
+  "hero": {
+    "badge": "Cloud ERP for Schools, Colleges & Madrasas",
+    "title": "Run Your Entire School From One Simple, Modern Platform",
+    "subtitle": "Automate online admissions, biometric attendance with instant parent SMS, bKash/Nagad fee collection, and NCTB-ready report cards — with dedicated portals for Admins, Teachers, Students, and Parents.",
+    "primaryCta": "Book a Free Live Demo",
+    "secondaryCta": "Explore All Features",
+    "trustNote": "Free setup & data migration • Works on any device • Bangla & English ready",
+    "highlights": {
+      "cloud": "100% Cloud-Based",
+      "bilingual": "Bangla & English UI",
+      "mfs": "bKash & Nagad Ready"
+    },
+    "preview": {
+      "windowTitle": "Bidyantor School Console",
+      "liveStatus": "Cloud Synced",
+      "todayAttendance": "Today's Attendance",
+      "attendanceValue": "96.4%",
+      "attendanceSub": "1,248 of 1,295 students present",
+      "feesCollected": "Monthly Fees Collected",
+      "feesValue": "৳ 8,42,500",
+      "feesSub": "89% collected via bKash & Cash",
+      "smsSent": "Parent SMS Alerts",
+      "smsValue": "1,120",
+      "smsSub": "Delivered in 4 seconds",
+      "recentActivity": "Live Activity",
+      "activity1": "Class 10 Attendance synced via Biometric Device",
+      "activity2": "Tuition invoice #4821 paid via bKash",
+      "activity3": "Half-Yearly GPA Tabulation published for Class 8"
+    }
+  },
+  "stats": {
+    "institutionsValue": "150+",
+    "institutionsLabel": "Schools & Colleges",
+    "studentsValue": "85,000+",
+    "studentsLabel": "Active Student Profiles",
+    "uptimeValue": "99.9%",
+    "uptimeLabel": "Cloud Uptime Guarantee",
+    "supportValue": "7 Days",
+    "supportLabel": "Dedicated Local Support"
+  },
+  "home": {
+    "modulesEyebrow": "Everything You Need",
+    "modulesTitle": "Core Modules Built for Daily School Operations",
+    "modulesSubtitle": "Replace scattered spreadsheets and paper registers with one reliable system that saves hours every single week.",
+    "viewAllFeatures": "View All 12+ Modules",
+    "whyEyebrow": "Designed for Bangladesh",
+    "whyTitle": "Ready for Local Workflows Out of the Box",
+    "whySubtitle": "Built specifically around how schools, colleges, and madrasas actually operate — no complex customization required.",
+    "whyItems": {
+      "mfsTitle": "bKash, Nagad & SSLCommerz Ready",
+      "mfsDesc": "Collect tuition, exam, and transport fees digitally with instant money receipts and automatic ledger reconciliation.",
+      "nctbTitle": "NCTB & Board-Standard Grading",
+      "nctbDesc": "Automatic GPA calculation, 4th-subject rules, merit positioning, and print-ready tabulation & transcript sheets.",
+      "smsTitle": "Masking & Non-Masking SMS Alerts",
+      "smsDesc": "Send instant Bangla or English SMS to guardians for absences, fee receipts, exam schedules, and urgent notices.",
+      "onboardingTitle": "Fast Onboarding & Staff Training",
+      "onboardingDesc": "Our local team migrates your existing student Excel sheets and trains your teachers and accountants step by step."
+    },
+    "pricingPreviewEyebrow": "Transparent Pricing",
+    "pricingPreviewTitle": "Plans That Scale With Your Institution",
+    "pricingPreviewSubtitle": "No hidden setup surprises. Choose a predictable plan and upgrade smoothly as your student enrollment grows.",
+    "comparePlans": "Compare All Plans & Features",
+    "faqEyebrow": "Common Questions",
+    "faqTitle": "Answers Before You Get Started",
+    "faqSubtitle": "Everything school administrators typically ask before switching to Bidyantor."
+  },
+  "showcase": {
+    "eyebrow": "Interactive Feature Preview",
+    "title": "See How Bidyantor Simplifies Everyday Workflows",
+    "subtitle": "Click any module below to preview how Bidyantor turns hours of manual school paperwork into a few effortless clicks.",
+    "tablistLabel": "Interactive feature showcase tabs",
+    "autoPlayOn": "Auto-preview on",
+    "autoPlayOff": "Auto-preview paused",
+    "pauseLabel": "Pause automatic feature preview",
+    "playLabel": "Resume automatic feature preview",
+    "items": {
+      "attendance": {
+        "tab": "Smart Attendance & SMS",
+        "badge": "Real-Time Sync",
+        "title": "Biometric, RFID & One-Tap Teacher Attendance",
+        "description": "Capture daily student and staff attendance via fingerprint/RFID devices or mobile app, and trigger automatic absent alerts to parents within seconds.",
+        "bullets": [
+          "Works with ZKTeco & standard biometric/RFID machines",
+          "Instant Bangla/English absent SMS to guardian mobile",
+          "Monthly class-wise & teacher attendance summary reports"
+        ],
+        "preview": {
+          "header": "Class 9 (Science) — Attendance",
+          "metricLabel": "Present Rate",
+          "metricValue": "94%",
+          "row1Name": "Arafat Rahman",
+          "row1Meta": "08:02 AM • RFID Card",
+          "row1Status": "Present",
+          "row2Name": "Nusrat Jahan",
+          "row2Meta": "08:04 AM • Biometric",
+          "row2Status": "Present",
+          "row3Name": "Tanvir Ahmed",
+          "row3Meta": "Absent SMS sent to guardian",
+          "row3Status": "Notified"
+        }
+      },
+      "fees": {
+        "tab": "Digital Fee Collection",
+        "badge": "MFS Integrated",
+        "title": "Automated Tuition Billing & Online Payments",
+        "description": "Generate monthly invoices for every class in one click, apply sibling discounts or scholarships automatically, and accept bKash, Nagad, or cash counter payments.",
+        "bullets": [
+          "Instant digital money receipt & due reminder SMS",
+          "Supports tuition, transport, exam, lab & custom fees",
+          "Real-time daily cashbook, dues list & income-expense ledger"
+        ],
+        "preview": {
+          "header": "Fee Collection — March Cycle",
+          "metricLabel": "Collected This Month",
+          "metricValue": "89%",
+          "row1Name": "INV-2041 • Class 7 Tuition",
+          "row1Meta": "Paid via bKash • ৳ 1,800",
+          "row1Status": "Paid",
+          "row2Name": "INV-2042 • Exam & Lab Fee",
+          "row2Meta": "Paid via Nagad • ৳ 950",
+          "row2Status": "Paid",
+          "row3Name": "INV-2043 • Class 10 Tuition",
+          "row3Meta": "Reminder scheduled • ৳ 2,200",
+          "row3Status": "Due"
+        }
+      },
+      "exams": {
+        "tab": "Exams & GPA Results",
+        "badge": "NCTB Ready",
+        "title": "Error-Free Marks Entry & Report Cards",
+        "description": "Teachers enter marks by subject from web or mobile while Bidyantor calculates CQ/MCQ/Practical totals, GPA, 4th-subject bonus, and generates printable transcripts.",
+        "bullets": [
+          "Automated seat plans, admit cards & tabulation sheets",
+          "Publish results directly to Student & Parent portals",
+          "Custom school header, principal signature & QR verification"
+        ],
+        "preview": {
+          "header": "Annual Exam — Tabulation Preview",
+          "metricLabel": "Pass Rate",
+          "metricValue": "98.5%",
+          "row1Name": "Roll 01 • Farhana Akter",
+          "row1Meta": "Total: 1,142 • GPA 5.00",
+          "row1Status": "1st Merit",
+          "row2Name": "Roll 02 • Mahir Hasan",
+          "row2Meta": "Total: 1,118 • GPA 5.00",
+          "row2Status": "2nd Merit",
+          "row3Name": "Roll 03 • Sadiya Islam",
+          "row3Meta": "Total: 1,089 • GPA 4.88",
+          "row3Status": "3rd Merit"
+        }
+      },
+      "admission": {
+        "tab": "Online Admissions",
+        "badge": "Paperless Enrollment",
+        "title": "Streamlined Online Forms & Merit Lists",
+        "description": "Accept admission applications online with photo and document uploads, issue admit cards automatically, and convert admitted applicants into active students with one click.",
+        "bullets": [
+          "Customizable online admission forms for each class",
+          "Automated application fee collection & SMS confirmation",
+          "Instant student ID card & admission letter printing"
+        ],
+        "preview": {
+          "header": "Admission Session — Live Queue",
+          "metricLabel": "Seats Filled",
+          "metricValue": "82%",
+          "row1Name": "APP-1084 • Class 6 Intake",
+          "row1Meta": "Documents verified • Admit Card ready",
+          "row1Status": "Approved",
+          "row2Name": "APP-1085 • Class 1 Intake",
+          "row2Meta": "Birth certificate uploaded",
+          "row2Status": "Reviewing",
+          "row3Name": "APP-1086 • Class 9 Science",
+          "row3Meta": "Enrolled • ID #260914 assigned",
+          "row3Status": "Enrolled"
+        }
+      }
+    }
+  },
+  "portals": {
+    "eyebrow": "Multi-Role Experience",
+    "title": "Dedicated Portals for Every Stakeholder",
+    "subtitle": "Just like the best modern school platforms, Bidyantor gives each user role a focused, clutter-free interface on web and mobile.",
+    "tablistLabel": "User role portals",
+    "items": {
+      "admin": {
+        "label": "Admin & Principal",
+        "title": "Complete Institutional Control at a Glance",
+        "description": "Monitor daily attendance, fee collection, teacher activity, and campus finances from one executive dashboard with role-based staff permissions.",
+        "points": [
+          "Live financial summary, due reports & staff payroll",
+          "Role-based permissions for accountants, clerks & vice-principals",
+          "Printable ID cards, transfer certificates & testimonials"
+        ],
+        "cardTitle": "Principal Dashboard",
+        "stat1Label": "Active Students",
+        "stat1Value": "1,295",
+        "stat2Label": "Staff Present",
+        "stat2Value": "62 / 64",
+        "stat3Label": "Collection Rate",
+        "stat3Value": "89.4%"
+      },
+      "teacher": {
+        "label": "Teachers",
+        "title": "Less Paperwork, More Time for Teaching",
+        "description": "Mark class attendance in seconds, upload daily homework or lesson diaries, and submit exam marks from any smartphone or laptop.",
+        "points": [
+          "One-tap daily attendance and digital class diary",
+          "Fast subject-wise marks entry with instant validation",
+          "View personal class routines, leave balance & salary slips"
+        ],
+        "cardTitle": "Teacher Workspace",
+        "stat1Label": "Today's Classes",
+        "stat1Value": "5 Periods",
+        "stat2Label": "Homework Posted",
+        "stat2Value": "3 Classes",
+        "stat3Label": "Marks Submitted",
+        "stat3Value": "100%"
+      },
+      "student": {
+        "label": "Students",
+        "title": "Organized Daily Learning & Progress",
+        "description": "Students stay updated on class routines, homework assignments, exam schedules, notices, and downloadable progress reports.",
+        "points": [
+          "Interactive class routine & daily homework updates",
+          "Instant access to exam schedules, admit cards & results",
+          "Digital notice board & downloadable study materials"
+        ],
+        "cardTitle": "Student Portal",
+        "stat1Label": "Attendance",
+        "stat1Value": "97.2%",
+        "stat2Label": "Latest GPA",
+        "stat2Value": "5.00",
+        "stat3Label": "Pending Tasks",
+        "stat3Value": "2 Items"
+      },
+      "parent": {
+        "label": "Parents & Guardians",
+        "title": "Real-Time Peace of Mind for Every Family",
+        "description": "Parents track attendance, receive instant school notices, review report cards, and pay monthly tuition securely from home.",
+        "points": [
+          "Real-time entry/exit & absent alerts on mobile",
+          "Pay monthly fees online and download money receipts",
+          "Track multiple siblings from a single parent account"
+        ],
+        "cardTitle": "Guardian View",
+        "stat1Label": "Child Status",
+        "stat1Value": "In Class",
+        "stat2Label": "Next Fee Due",
+        "stat2Value": "৳ 0 (Paid)",
+        "stat3Label": "New Notices",
+        "stat3Value": "1 Notice"
+      }
+    }
+  },
+  "featuresPage": {
+    "eyebrow": "Complete Module Directory",
+    "title": "Every Tool Your School Needs, Seamlessly Connected",
+    "subtitle": "Browse all Bidyantor modules by department or search for a specific capability. Everything works together under one unified database.",
+    "searchLabel": "Search school management features",
+    "searchPlaceholder": "Search modules (e.g., attendance, bKash, GPA, SMS)...",
+    "clearSearch": "Clear search",
+    "resultsCount": "Showing {count} modules",
+    "emptyTitle": "No matching modules found",
+    "emptySubtitle": "Try a different keyword or reset the category filter to view all Bidyantor modules.",
+    "resetFilters": "Show All Modules",
+    "categories": {
+      "all": "All Modules",
+      "academic": "Academic",
+      "finance": "Finance & Fees",
+      "communication": "Communication",
+      "administration": "Administration"
+    },
+    "catalog": {
+      "sis": {
+        "title": "Student Information System",
+        "description": "Centralized student profiles tracking admissions, guardian contacts, class promotions, transfer records, and documents."
+      },
+      "attendance": {
+        "title": "Biometric & Digital Attendance",
+        "description": "Sync fingerprint or RFID devices with automatic student and teacher attendance logs and instant parent SMS notifications."
+      },
+      "fees": {
+        "title": "Fees & Online MFS Collection",
+        "description": "Flexible fee heads, sibling waivers, automated invoices, due reminders, and bKash/Nagad/SSLCommerz payment collection."
+      },
+      "exams": {
+        "title": "Exams, Grading & Report Cards",
+        "description": "NCTB-compliant mark entry, automatic GPA & merit list calculation, tabulation sheets, admit cards, and printable transcripts."
+      },
+      "admission": {
+        "title": "Online Admission Portal",
+        "description": "Digital application forms, document verification, merit/waiting list management, and one-click enrollment into classes."
+      },
+      "routine": {
+        "title": "Class Routine & Lesson Diary",
+        "description": "Conflict-free class timetables, teacher schedules, and daily homework or classwork diaries visible to students and parents."
+      },
+      "sms": {
+        "title": "Bulk SMS & Digital Notices",
+        "description": "Send targeted Bangla or English masking SMS, voice alerts, and PDF/image notices to specific classes or the entire campus."
+      },
+      "accounting": {
+        "title": "Accounts & Expense Ledger",
+        "description": "Track institutional income, daily vouchers, vendor expenses, bank deposits, and clear monthly financial balance reports."
+      },
+      "payroll": {
+        "title": "Staff HR & Payroll",
+        "description": "Manage teacher profiles, leave approvals, attendance-linked salary sheets, allowances, deductions, and printable payslips."
+      },
+      "certificates": {
+        "title": "ID Cards & Certificates",
+        "description": "Generate QR-enabled student & staff ID cards, testimonials, transfer certificates (TC), and character certificates in seconds."
+      },
+      "library": {
+        "title": "Library & Inventory",
+        "description": "Catalog books with issue/return tracking, overdue alerts, and keep track of school lab equipment and stationery stock."
+      },
+      "website": {
+        "title": "Integrated School Website",
+        "description": "Optional public school website automatically synced with your live notice board, photo gallery, teacher list, and admission form."
+      }
+    }
+  },
+  "pricing": {
+    "eyebrow": "Simple SaaS Pricing",
+    "title": "Transparent Plans for Every Institution Size",
+    "subtitle": "Start with everything you need to digitize campus operations. Free onboarding, cloud hosting, and regular updates included.",
+    "billingMonthly": "Monthly",
+    "billingYearly": "Yearly",
+    "yearlySaveBadge": "Save 20%",
+    "perMonth": "/ month",
+    "billedYearlyNote": "Billed annually",
+    "billedMonthlyNote": "Billed monthly",
+    "popularBadge": "Most Popular",
+    "customPrice": "Custom",
+    "customSubtitle": "Tailored for multi-campus networks",
+    "selectPlan": "Choose {plan}",
+    "contactSales": "Request Custom Quote",
+    "comparisonTitle": "Compare Features Across Plans",
+    "comparisonSubtitle": "Every tier includes secure cloud backups, Bangla & English support, and dedicated local assistance.",
+    "tableFeatureHeader": "Module / Capability",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "description": "Ideal for kindergartens, coaching centers, and growing schools up to 300 students.",
+        "studentCap": "Up to 300 students",
+        "features": [
+          "Student, Teacher & Guardian Portals",
+          "Digital Attendance & Class Routine",
+          "Fee Billing & Cash Receipt Printing",
+          "Exam Marks & Printable Report Cards",
+          "Digital Notice Board & ID Cards",
+          "Bangla & English Interface"
+        ]
+      },
+      "growth": {
+        "name": "Growth",
+        "description": "Our complete cloud ERP for active schools, colleges, and madrasas up to 1,200 students.",
+        "studentCap": "Up to 1,200 students",
+        "features": [
+          "Everything in Starter Plan",
+          "Online Admission & Merit Management",
+          "bKash, Nagad & SSLCommerz Integration",
+          "Biometric / RFID Device Attendance Sync",
+          "Automated Parent SMS Alerts Gateway",
+          "Accounts Ledger & Staff Payroll",
+          "Priority Phone & WhatsApp Support"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "description": "For large colleges, 1,200+ students, or multi-branch school groups needing custom branding.",
+        "studentCap": "Unlimited students & branches",
+        "features": [
+          "Everything in Growth Plan",
+          "Multi-Branch Consolidated Dashboard",
+          "Custom Domain & Integrated School Website",
+          "Branded Android Guardian/Teacher App",
+          "Dedicated Onboarding & On-Site Training",
+          "Custom Report Formats & SLA Guarantee"
+        ]
+      }
+    },
+    "comparison": {
+      "rows": {
+        "students": "Student Capacity",
+        "portals": "Admin, Teacher, Student & Parent Portals",
+        "attendance": "Biometric / RFID Device Integration",
+        "mfs": "Online Fee Collection (bKash / Nagad)",
+        "nctb": "NCTB GPA, Tabulation & Report Cards",
+        "payroll": "Accounts & Staff Payroll Module",
+        "website": "Custom Domain & Dynamic School Website",
+        "mobileApp": "Branded School Mobile App",
+        "support": "Support & Training"
+      },
+      "values": {
+        "starterStudents": "Up to 300",
+        "growthStudents": "Up to 1,200",
+        "enterpriseStudents": "Unlimited",
+        "starterSupport": "Email & Chat",
+        "growthSupport": "Priority Phone & WhatsApp",
+        "enterpriseSupport": "Dedicated Account Manager"
+      }
+    }
+  },
+  "faq": {
+    "items": {
+      "q1": {
+        "question": "How long does it take to launch Bidyantor at our school?",
+        "answer": "Most schools go live within 3 to 5 working days. Our onboarding team helps import your existing student and teacher Excel sheets and runs a short training session for your staff."
+      },
+      "q2": {
+        "question": "Does Bidyantor support both Bangla and English?",
+        "answer": "Yes. Both the website and the Bidyantor software interface support Bangla and English, including Bangla SMS notifications, notices, and print-ready report cards."
+      },
+      "q3": {
+        "question": "Can parents pay school fees using bKash or Nagad?",
+        "answer": "Yes. On Growth and Enterprise plans, Bidyantor integrates with bKash, Nagad, Rocket, and SSLCommerz so parents can pay from home and receive instant digital receipts."
+      },
+      "q4": {
+        "question": "Do we need to buy expensive servers or IT hardware?",
+        "answer": "No. Bidyantor is 100% cloud-hosted with automated daily backups and SSL encryption. Your team only needs a standard computer, tablet, or smartphone with internet access."
+      },
+      "q5": {
+        "question": "Will our existing biometric attendance machine work with Bidyantor?",
+        "answer": "Bidyantor supports widely used ZKTeco and standard cloud-push biometric and RFID attendance devices used across schools in Bangladesh."
+      }
+    }
+  },
+  "cta": {
+    "title": "Ready to Modernize Your School Management?",
+    "subtitle": "Schedule a 20-minute live demo with our team and see Bidyantor tailored to your school's exact classes, fees, and grading system.",
+    "primary": "Book a Free Demo",
+    "secondary": "Chat on WhatsApp"
+  },
+  "contact": {
+    "eyebrow": "Get In Touch",
+    "title": "Book Your Free Live Demo of Bidyantor",
+    "subtitle": "Tell us a little about your institution and our team will arrange a personalized walkthrough — or reach out directly via WhatsApp, phone, or email.",
+    "directTitle": "Direct Contact Channels",
+    "directSubtitle": "Prefer talking right away? Reach our onboarding specialists during working hours.",
+    "whatsappLabel": "WhatsApp Sales & Demo",
+    "whatsappValue": "+880 1700-000000",
+    "whatsappAction": "Message on WhatsApp",
+    "phoneLabel": "Call Our Team",
+    "phoneValue": "+880 1700-000000",
+    "phoneAction": "Call Now",
+    "emailLabel": "Email Us",
+    "emailValue": "hello{'@'}bidyantor.com",
+    "emailAction": "Send an Email",
+    "hoursLabel": "Support & Demo Hours",
+    "hoursValue": "Saturday – Thursday, 9:00 AM – 8:00 PM (BST)",
+    "officeLabel": "Location",
+    "officeValue": "Dhaka, Bangladesh (Serving Institutions Nationwide)",
+    "form": {
+      "title": "Request a Personalized Demo",
+      "subtitle": "Fill out the details below and we will contact you within 2 business hours.",
+      "institutionName": "School / Institution Name",
+      "institutionPlaceholder": "e.g., Green Valley Model School",
+      "contactName": "Your Full Name",
+      "contactPlaceholder": "e.g., Mahmudul Hasan",
+      "phone": "Phone / WhatsApp Number",
+      "phonePlaceholder": "e.g., 017XXXXXXXX",
+      "email": "Email Address",
+      "emailPlaceholder": "e.g., principal{'@'}school.edu.bd",
+      "institutionType": "Institution Type",
+      "institutionTypes": {
+        "school": "School / High School",
+        "college": "College",
+        "kindergarten": "Kindergarten / Primary",
+        "madrasa": "Madrasa",
+        "coaching": "Coaching / Academy"
+      },
+      "studentCount": "Approximate Students",
+      "studentRanges": {
+        "under300": "Under 300 students",
+        "300to1200": "300 – 1,200 students",
+        "over1200": "1,200+ students"
+      },
+      "preferredPlan": "Interested Plan",
+      "planOptions": {
+        "starter": "Starter Plan",
+        "growth": "Growth Plan (Most Popular)",
+        "enterprise": "Enterprise / Custom",
+        "unsure": "Not sure yet — help me choose"
+      },
+      "message": "Anything specific you want to see? (Optional)",
+      "messagePlaceholder": "e.g., bKash fee collection, biometric attendance, NCTB result cards...",
+      "submit": "Request Free Demo",
+      "submitting": "Sending Request...",
+      "errors": {
+        "institutionRequired": "Please enter your school or institution name.",
+        "nameRequired": "Please enter your full name.",
+        "phoneRequired": "Please enter a valid phone or WhatsApp number.",
+        "emailInvalid": "Please enter a valid email address."
+      },
+      "successTitle": "Demo Request Received!",
+      "successBody": "Thank you, {name}. Our Bidyantor onboarding team has noted your request for {institution} and will reach out shortly.",
+      "successWhatsappCta": "Continue Instantly on WhatsApp",
+      "submitAnother": "Send Another Request",
+      "errorBanner": "We could not reach the submission service right now. Please message us directly on WhatsApp or call us."
+    }
+  },
+  "footer": {
+    "description": "Bidyantor is a modern cloud School Management SaaS helping schools, colleges, madrasas, and academies automate admissions, attendance, fees, exams, and guardian communication.",
+    "productHeading": "Product",
+    "companyHeading": "Connect",
+    "contactHeading": "Contact",
+    "copyright": "© {year} Bidyantor. All rights reserved.",
+    "madeFor": "Built for modern educational institutions.",
+    "bookDemo": "Book Free Demo",
+    "whatsapp": "WhatsApp Support"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page Not Found",
+    "description": "The page you are looking for may have moved or does not exist. Let's get you back to exploring Bidyantor.",
+    "backHome": "Back to Home",
+    "viewFeatures": "Explore Features"
+  },
+  "common": {
+    "closeModal": "Close modal",
+    "required": "Required"
+  }
+}
