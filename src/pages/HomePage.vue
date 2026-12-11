@@ -12,6 +12,7 @@ import FaqAccordion from '@/components/common/FaqAccordion.vue'
 import CtaBanner from '@/components/common/CtaBanner.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
+import RevealOnScroll from '@/components/common/RevealOnScroll.vue'
 import { FEATURES_CATALOG } from '@/data/features'
 import { PRICING_PLANS, type BillingCycle } from '@/data/pricing'
 import { FAQ_ITEMS } from '@/data/faqs'
@@ -34,106 +35,139 @@ const whyCards = [
     <HeroSection />
     <StatsStrip />
 
-    <!-- Interactive Feature Preview (Subtle Feature Animations Live Here) -->
-    <FeatureShowcase />
+    <!-- Interactive Feature Preview -->
+    <RevealOnScroll>
+      <FeatureShowcase />
+    </RevealOnScroll>
 
     <!-- Core Modules Overview Grid -->
     <section class="py-16 sm:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          :eyebrow="t('home.modulesEyebrow')"
-          :title="t('home.modulesTitle')"
-          :subtitle="t('home.modulesSubtitle')"
-        />
+      <div class="site-container">
+        <RevealOnScroll>
+          <SectionHeader
+            :eyebrow="t('home.modulesEyebrow')"
+            :title="t('home.modulesTitle')"
+            :subtitle="t('home.modulesSubtitle')"
+          />
+        </RevealOnScroll>
 
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <FeatureCard v-for="item in homeFeatures" :key="item.id" :feature="item" />
+          <RevealOnScroll
+            v-for="(item, idx) in homeFeatures"
+            :key="item.id"
+            :delay="(idx % 3) * 75"
+          >
+            <FeatureCard :feature="item" />
+          </RevealOnScroll>
         </div>
 
-        <div class="mt-10 text-center">
-          <AppButton to="/features" variant="secondary" size="lg">
+        <RevealOnScroll :delay="120" class="mt-10 text-center">
+          <AppButton to="/features" variant="secondary" size="lg" class="group">
             {{ t('home.viewAllFeatures') }}
-            <AppIcon name="arrowRight" :size="18" />
+            <AppIcon
+              name="arrowRight"
+              :size="18"
+              class="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
+            />
           </AppButton>
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
 
     <!-- Multi-Role Portals Preview (Admin, Teacher, Student, Parent) -->
-    <PortalPreviewTabs />
+    <RevealOnScroll>
+      <PortalPreviewTabs />
+    </RevealOnScroll>
 
     <!-- Bangladesh-Ready Highlights -->
     <section class="py-16 sm:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          :eyebrow="t('home.whyEyebrow')"
-          :title="t('home.whyTitle')"
-          :subtitle="t('home.whySubtitle')"
-        />
+      <div class="site-container">
+        <RevealOnScroll>
+          <SectionHeader
+            :eyebrow="t('home.whyEyebrow')"
+            :title="t('home.whyTitle')"
+            :subtitle="t('home.whySubtitle')"
+          />
+        </RevealOnScroll>
 
         <div class="mt-12 grid gap-6 sm:grid-cols-2">
-          <article
-            v-for="card in whyCards"
+          <RevealOnScroll
+            v-for="(card, idx) in whyCards"
             :key="card.titleKey"
-            class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs"
+            :delay="(idx % 2) * 80"
           >
-            <div
-              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
-              :class="card.tone"
+            <article
+              class="flex h-full items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-blue-border hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
             >
-              <AppIcon :name="card.icon" :size="22" />
-            </div>
-            <div>
-              <h3 class="text-lg font-bold text-brand-navy">{{ t(card.titleKey) }}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ t(card.descKey) }}</p>
-            </div>
-          </article>
+              <div
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
+                :class="card.tone"
+              >
+                <AppIcon :name="card.icon" :size="22" />
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-brand-navy">{{ t(card.titleKey) }}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ t(card.descKey) }}</p>
+              </div>
+            </article>
+          </RevealOnScroll>
         </div>
       </div>
     </section>
 
     <!-- Pricing Preview -->
     <section class="border-t border-slate-100 bg-slate-50/70 py-16 sm:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          :eyebrow="t('home.pricingPreviewEyebrow')"
-          :title="t('home.pricingPreviewTitle')"
-          :subtitle="t('home.pricingPreviewSubtitle')"
-        />
+      <div class="site-container">
+        <RevealOnScroll>
+          <SectionHeader
+            :eyebrow="t('home.pricingPreviewEyebrow')"
+            :title="t('home.pricingPreviewTitle')"
+            :subtitle="t('home.pricingPreviewSubtitle')"
+          />
+        </RevealOnScroll>
 
         <div class="mt-12 grid gap-6 lg:grid-cols-3">
-          <PricingCard
-            v-for="plan in PRICING_PLANS"
+          <RevealOnScroll
+            v-for="(plan, idx) in PRICING_PLANS"
             :key="plan.id"
-            :plan="plan"
-            :billing-cycle="billingCycle"
-          />
+            :delay="idx * 80"
+          >
+            <PricingCard :plan="plan" :billing-cycle="billingCycle" />
+          </RevealOnScroll>
         </div>
 
-        <div class="mt-10 text-center">
-          <AppButton to="/pricing" variant="outline" size="lg">
+        <RevealOnScroll :delay="120" class="mt-10 text-center">
+          <AppButton to="/pricing" variant="outline" size="lg" class="group">
             {{ t('home.comparePlans') }}
-            <AppIcon name="arrowRight" :size="18" />
+            <AppIcon
+              name="arrowRight"
+              :size="18"
+              class="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
+            />
           </AppButton>
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
 
     <!-- FAQ Preview -->
     <section class="py-16 sm:py-24">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          :eyebrow="t('home.faqEyebrow')"
-          :title="t('home.faqTitle')"
-          :subtitle="t('home.faqSubtitle')"
-        />
+      <div class="mx-auto w-full max-w-5xl px-4 sm:px-5 lg:px-6">
+        <RevealOnScroll>
+          <SectionHeader
+            :eyebrow="t('home.faqEyebrow')"
+            :title="t('home.faqTitle')"
+            :subtitle="t('home.faqSubtitle')"
+          />
+        </RevealOnScroll>
 
-        <div class="mt-10">
+        <RevealOnScroll :delay="80" class="mt-10">
           <FaqAccordion :items="FAQ_ITEMS" />
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
 
-    <CtaBanner />
+    <RevealOnScroll>
+      <CtaBanner />
+    </RevealOnScroll>
   </div>
 </template>

@@ -36,7 +36,7 @@ function handleKeydown(event: KeyboardEvent, index: number) {
 
 <template>
   <section class="border-y border-slate-100 bg-slate-50/65 py-16 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="site-container">
       <SectionHeader
         :eyebrow="t('portals.eyebrow')"
         :title="t('portals.title')"
@@ -57,11 +57,11 @@ function handleKeydown(event: KeyboardEvent, index: number) {
           :aria-selected="activeIndex === index"
           :aria-controls="`portal-panel-${portal.id}`"
           :tabindex="activeIndex === index ? 0 : -1"
-          class="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-150 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+          class="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
           :class="
             activeIndex === index
-              ? 'border-brand-navy bg-brand-navy text-white shadow-xs'
-              : 'border-slate-200 bg-white text-slate-700 hover:border-brand-blue-border hover:text-brand-navy'
+              ? 'border-brand-navy bg-brand-navy text-white shadow-sm'
+              : 'border-slate-200 bg-white text-slate-700 hover:-translate-y-0.5 hover:border-brand-blue-border hover:text-brand-navy motion-reduce:transform-none'
           "
           @click="activeIndex = index"
           @keydown="handleKeydown($event, index)"
@@ -92,7 +92,8 @@ function handleKeydown(event: KeyboardEvent, index: number) {
                 <li
                   v-for="(point, idx) in activePoints"
                   :key="idx"
-                  class="flex items-start gap-2.5 text-sm font-medium text-slate-700 sm:text-base"
+                  class="animate-row-slide flex items-start gap-2.5 text-sm font-medium text-slate-700 sm:text-base"
+                  :style="{ animationDelay: `${idx * 70}ms` }"
                 >
                   <span
                     class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-blue-soft text-brand-blue"
@@ -108,7 +109,7 @@ function handleKeydown(event: KeyboardEvent, index: number) {
               <div class="rounded-2xl border border-brand-blue-border bg-brand-blue-soft/45 p-5 sm:p-6">
                 <div class="flex items-center gap-3 border-b border-brand-blue-border/70 pb-4">
                   <span
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-navy text-white"
+                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-navy text-white shadow-xs"
                   >
                     <AppIcon :name="activePortal.icon" :size="20" />
                   </span>
@@ -122,9 +123,10 @@ function handleKeydown(event: KeyboardEvent, index: number) {
 
                 <div class="mt-4 grid gap-3">
                   <div
-                    v-for="stat in activePortal.stats"
+                    v-for="(stat, sIdx) in activePortal.stats"
                     :key="stat.labelKey"
-                    class="flex items-center justify-between rounded-xl border border-white bg-white px-4 py-3 shadow-2xs"
+                    class="animate-row-slide flex items-center justify-between rounded-xl border border-white bg-white px-4 py-3 shadow-2xs transition-transform duration-150 hover:translate-x-0.5 motion-reduce:transform-none"
+                    :style="{ animationDelay: `${80 + sIdx * 75}ms` }"
                   >
                     <span class="text-xs font-medium text-slate-600">
                       {{ t(stat.labelKey) }}

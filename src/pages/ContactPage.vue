@@ -20,7 +20,7 @@ const whatsappHref = buildWhatsappUrl('Hello Bidyantor Team, I would like to boo
 
 <template>
   <section class="bg-gradient-to-b from-brand-blue-soft/60 via-white to-white py-14 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="site-container">
       <SectionHeader
         heading-tag="h1"
         :eyebrow="t('contact.eyebrow')"

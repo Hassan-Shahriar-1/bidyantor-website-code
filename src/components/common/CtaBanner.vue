@@ -10,7 +10,7 @@ const whatsappHref = buildWhatsappUrl('Hello Bidyantor Team, I would like to boo
 
 <template>
   <section class="py-14 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="site-container">
       <div
         class="relative overflow-hidden rounded-3xl bg-brand-navy px-6 py-12 text-center shadow-lg sm:px-12 sm:py-16"
       >

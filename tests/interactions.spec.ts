@@ -7,6 +7,7 @@ import FeaturesPage from '@/pages/FeaturesPage.vue'
 import PricingPage from '@/pages/PricingPage.vue'
 import ContactPage from '@/pages/ContactPage.vue'
 import FeatureShowcase from '@/components/sections/FeatureShowcase.vue'
+import HeroSection from '@/components/sections/HeroSection.vue'
 import PortalPreviewTabs from '@/components/sections/PortalPreviewTabs.vue'
 import FaqAccordion from '@/components/common/FaqAccordion.vue'
 import { FAQ_ITEMS } from '@/data/faqs'
@@ -30,6 +31,17 @@ async function mountWithRouter(component: unknown, path = '/') {
 }
 
 describe('Interactive SaaS Components & Pages', () => {
+  it('switches HeroSection interactive console tabs cleanly', async () => {
+    const { wrapper } = await mountWithRouter(HeroSection)
+    const tabs = wrapper.findAll('[role="tab"]')
+    expect(tabs.length).toBe(4)
+    expect(tabs[0]!.attributes('aria-selected')).toBe('true')
+
+    await tabs[2]!.trigger('click')
+    expect(tabs[2]!.attributes('aria-selected')).toBe('true')
+    expect(wrapper.text()).toContain('Fee Collection — March Cycle')
+  })
+
   it('switches FeatureShowcase tabs via click and ArrowRight keyboard navigation', async () => {
     const { wrapper } = await mountWithRouter(FeatureShowcase)
     const tabs = wrapper.findAll('[role="tab"]')

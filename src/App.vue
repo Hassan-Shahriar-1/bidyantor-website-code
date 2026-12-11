@@ -23,6 +23,10 @@ watch(
 
 <template>
   <MarketingLayout>
-    <RouterView />
+    <RouterView v-slot="{ Component }">
+      <Transition name="page-fade" mode="out-in">
+        <component :is="Component" :key="route.name" />
+      </Transition>
+    </RouterView>
   </MarketingLayout>
 </template>

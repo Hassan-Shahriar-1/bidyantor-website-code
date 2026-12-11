@@ -18,7 +18,7 @@ const { activeCategory, searchQuery, filteredFeatures, setCategory, resetFilters
 <template>
   <div>
     <section class="border-b border-slate-100 bg-gradient-to-b from-brand-blue-soft/60 to-white py-14 sm:py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="site-container">
         <SectionHeader
           heading-tag="h1"
           :eyebrow="t('featuresPage.eyebrow')"

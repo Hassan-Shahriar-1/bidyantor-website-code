@@ -25,15 +25,15 @@ const props = withDefaults(
 
 const variantClasses: Record<NonNullable<typeof props.variant>, string> = {
   primary:
-    'bg-brand-blue text-white hover:bg-brand-blue-hover shadow-sm shadow-brand-blue/20 border border-transparent',
-  navy: 'bg-brand-navy text-white hover:bg-brand-navy-soft shadow-sm border border-transparent',
+    'bg-brand-blue text-white hover:bg-brand-blue-hover shadow-sm shadow-brand-blue/25 hover:shadow-md hover:shadow-brand-blue/30 border border-transparent',
+  navy: 'bg-brand-navy text-white hover:bg-brand-navy-soft shadow-sm hover:shadow-md border border-transparent',
   secondary:
     'bg-brand-blue-soft text-brand-blue hover:bg-brand-blue-border/70 border border-brand-blue-border',
   outline:
-    'bg-white text-brand-navy hover:bg-slate-50 border border-slate-300',
+    'bg-white text-brand-navy hover:bg-slate-50 hover:border-slate-400 border border-slate-300',
   ghost: 'bg-transparent text-brand-navy hover:bg-slate-100 border border-transparent',
   white:
-    'bg-white text-brand-navy hover:bg-slate-100 shadow-sm border border-transparent',
+    'bg-white text-brand-navy hover:bg-slate-100 shadow-sm hover:shadow-md border border-transparent',
 }
 
 const sizeClasses: Record<NonNullable<typeof props.size>, string> = {
@@ -43,7 +43,7 @@ const sizeClasses: Record<NonNullable<typeof props.size>, string> = {
 }
 
 const classes = computed(() => [
-  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors duration-150 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 cursor-pointer',
+  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-150 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 cursor-pointer',
   variantClasses[props.variant],
   sizeClasses[props.size],
   props.block ? 'w-full' : '',

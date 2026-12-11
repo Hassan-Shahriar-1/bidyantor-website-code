@@ -36,11 +36,15 @@
   },
   "hero": {
     "badge": "Cloud ERP for Schools, Colleges & Madrasas",
+    "titlePrefix": "Run Your Entire School From",
+    "titleHighlight": "One Smart Platform",
     "title": "Run Your Entire School From One Simple, Modern Platform",
     "subtitle": "Automate online admissions, biometric attendance with instant parent SMS, bKash/Nagad fee collection, and NCTB-ready report cards — with dedicated portals for Admins, Teachers, Students, and Parents.",
     "primaryCta": "Book a Free Live Demo",
     "secondaryCta": "Explore All Features",
     "trustNote": "Free setup & data migration • Works on any device • Bangla & English ready",
+    "builtForLabel": "Trusted by",
+    "builtForTypes": ["Schools", "Colleges", "Madrasas", "Kindergartens", "Academies"],
     "highlights": {
       "cloud": "100% Cloud-Based",
       "bilingual": "Bangla & English UI",
@@ -49,6 +53,17 @@
     "preview": {
       "windowTitle": "Bidyantor School Console",
       "liveStatus": "Cloud Synced",
+      "sidebarLabel": "Console preview views",
+      "tabs": {
+        "overview": "Overview",
+        "attendance": "Attendance",
+        "fees": "Fees",
+        "exams": "Results"
+      },
+      "chartTitle": "Weekly Attendance & Collection Trend",
+      "chartBadge": "+12.4% Faster",
+      "portalsBadge": "4 Role Portals Active",
+      "portalsSub": "Admin • Teacher • Student • Parent",
       "todayAttendance": "Today's Attendance",
       "attendanceValue": "96.4%",
       "attendanceSub": "1,248 of 1,295 students present",
@@ -58,7 +73,10 @@
       "smsSent": "Parent SMS Alerts",
       "smsValue": "1,120",
       "smsSub": "Delivered in 4 seconds",
-      "recentActivity": "Live Activity",
+      "examsReady": "Exam Results Ready",
+      "examsValue": "98.5%",
+      "examsSub": "NCTB GPA & merit list published",
+      "recentActivity": "Live Campus Feed",
       "activity1": "Class 10 Attendance synced via Biometric Device",
       "activity2": "Tuition invoice #4821 paid via bKash",
       "activity3": "Half-Yearly GPA Tabulation published for Class 8"

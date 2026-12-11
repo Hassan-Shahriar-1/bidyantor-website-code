@@ -18,7 +18,7 @@ function toggle(id: string) {
 </script>
 
 <template>
-  <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+  <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-2xs">
     <div v-for="item in items" :key="item.id" class="p-5 sm:p-6">
       <h3>
         <button
@@ -26,27 +26,32 @@ function toggle(id: string) {
           type="button"
           :aria-expanded="openId === item.id"
           :aria-controls="`faq-panel-${item.id}`"
-          class="flex w-full items-center justify-between gap-4 text-left text-base font-semibold text-brand-navy transition-colors hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded-md cursor-pointer"
+          class="flex w-full items-center justify-between gap-4 rounded-md text-left text-base font-semibold text-brand-navy transition-colors hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue cursor-pointer"
           @click="toggle(item.id)"
         >
           <span>{{ t(item.questionKey) }}</span>
           <AppIcon
             name="chevronDown"
             :size="18"
-            class="text-slate-500 transition-transform duration-200 motion-reduce:transition-none"
+            class="text-slate-500 transition-transform duration-250 motion-reduce:transition-none"
             :class="openId === item.id ? 'rotate-180 text-brand-blue' : ''"
           />
         </button>
       </h3>
 
       <div
-        v-show="openId === item.id"
         :id="`faq-panel-${item.id}`"
         role="region"
         :aria-labelledby="`faq-trigger-${item.id}`"
-        class="mt-3 pr-6 text-sm leading-relaxed text-slate-600 sm:text-base"
+        :aria-hidden="openId !== item.id"
+        class="grid transition-[grid-template-rows,opacity] duration-250 ease-out motion-reduce:transition-none"
+        :class="openId === item.id ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'"
       >
-        {{ t(item.answerKey) }}
+        <div class="overflow-hidden">
+          <p class="pt-3 pr-6 text-sm leading-relaxed text-slate-600 sm:text-base">
+            {{ t(item.answerKey) }}
+          </p>
+        </div>
       </div>
     </div>
   </div>

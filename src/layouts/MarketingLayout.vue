@@ -54,7 +54,7 @@ onUnmounted(() => {
     </a>
 
     <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="site-container flex items-center justify-between gap-4 py-3">
         <BrandLogo />
 
         <nav
@@ -131,7 +131,7 @@ onUnmounted(() => {
     </main>
 
     <footer class="border-t border-brand-navy-soft bg-brand-navy text-slate-200">
-      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div class="site-container py-12 lg:py-16">
         <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div class="lg:col-span-2">
             <BrandLogo surface="dark" size="sm" />

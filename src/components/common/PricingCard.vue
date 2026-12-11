@@ -36,11 +36,11 @@ const planFeatures = computed<string[]>(() => {
 
 <template>
   <article
-    class="relative flex h-full flex-col rounded-2xl border p-6 sm:p-8"
+    class="relative flex h-full flex-col rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none sm:p-8"
     :class="
       plan.popular
-        ? 'border-brand-blue bg-white shadow-lg shadow-brand-blue/10 ring-1 ring-brand-blue'
-        : 'border-slate-200 bg-white shadow-xs'
+        ? 'border-brand-blue bg-white shadow-lg shadow-brand-blue/10 ring-1 ring-brand-blue hover:shadow-xl hover:shadow-brand-blue/15'
+        : 'border-slate-200 bg-white shadow-xs hover:border-brand-blue-border hover:shadow-md'
     "
   >
     <div v-if="plan.popular" class="mb-4">
@@ -65,14 +65,16 @@ const planFeatures = computed<string[]>(() => {
     </p>
 
     <div class="mt-6 border-y border-slate-100 py-5">
-      <div class="flex items-baseline gap-1.5">
-        <span class="text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
-          {{ formattedPrice }}
-        </span>
-        <span v-if="activePrice !== null" class="text-sm font-medium text-slate-500">
-          {{ t('pricing.perMonth') }}
-        </span>
-      </div>
+      <Transition name="price-swap" mode="out-in">
+        <div :key="`${billingCycle}-${formattedPrice}`" class="flex items-baseline gap-1.5">
+          <span class="text-3xl font-extrabold tracking-tight text-brand-navy tabular-nums sm:text-4xl">
+            {{ formattedPrice }}
+          </span>
+          <span v-if="activePrice !== null" class="text-sm font-medium text-slate-500">
+            {{ t('pricing.perMonth') }}
+          </span>
+        </div>
+      </Transition>
       <p class="mt-1.5 text-xs text-slate-500">
         {{
           activePrice === null

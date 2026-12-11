@@ -47,36 +47,38 @@ onUnmounted(() => {
 
 <template>
   <Teleport to="body">
-    <div
-      v-if="open"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/50 p-4 backdrop-blur-xs"
-      @click.self="emit('close')"
-    >
+    <Transition name="modal-fade">
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="base-modal-title"
-        class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
+        v-if="open"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/50 p-4 backdrop-blur-xs"
+        @click.self="emit('close')"
       >
-        <div class="flex items-start justify-between gap-4">
-          <h3 id="base-modal-title" class="text-xl font-bold text-brand-navy">
-            {{ title }}
-          </h3>
-          <button
-            ref="closeBtnRef"
-            type="button"
-            :aria-label="t('common.closeModal')"
-            class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue cursor-pointer"
-            @click="emit('close')"
-          >
-            <AppIcon name="close" :size="18" />
-          </button>
-        </div>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="base-modal-title"
+          class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
+        >
+          <div class="flex items-start justify-between gap-4">
+            <h3 id="base-modal-title" class="text-xl font-bold text-brand-navy">
+              {{ title }}
+            </h3>
+            <button
+              ref="closeBtnRef"
+              type="button"
+              :aria-label="t('common.closeModal')"
+              class="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue cursor-pointer"
+              @click="emit('close')"
+            >
+              <AppIcon name="close" :size="18" />
+            </button>
+          </div>
 
-        <div class="mt-4">
-          <slot />
+          <div class="mt-4">
+            <slot />
+          </div>
         </div>
       </div>
-    </div>
+    </Transition>
   </Teleport>
 </template>

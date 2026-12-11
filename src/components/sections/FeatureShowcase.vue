@@ -11,6 +11,7 @@ const { prefersReducedMotion } = useReducedMotion()
 
 const activeIndex = ref(0)
 const isAutoPlaying = ref(true)
+const isHovered = ref(false)
 let timerId: ReturnType<typeof setInterval> | null = null
 
 const activeItem = computed<ShowcaseItem>(() => SHOWCASE_ITEMS[activeIndex.value]!)
@@ -76,7 +77,7 @@ function clearTimer() {
 
 function startTimer() {
   clearTimer()
-  if (prefersReducedMotion.value || !isAutoPlaying.value) return
+  if (prefersReducedMotion.value || !isAutoPlaying.value || isHovered.value) return
   timerId = setInterval(() => {
     activeIndex.value = (activeIndex.value + 1) % SHOWCASE_ITEMS.length
   }, 5500)
@@ -86,7 +87,7 @@ function toggleAutoPlay() {
   isAutoPlaying.value = !isAutoPlaying.value
 }
 
-watch([isAutoPlaying, prefersReducedMotion], () => {
+watch([isAutoPlaying, isHovered, prefersReducedMotion], () => {
   if (prefersReducedMotion.value) {
     isAutoPlaying.value = false
     clearTimer()
@@ -110,7 +111,7 @@ onUnmounted(() => {
 
 <template>
   <section class="py-16 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="site-container">
       <SectionHeader
         :eyebrow="t('showcase.eyebrow')"
         :title="t('showcase.title')"
@@ -133,17 +134,23 @@ onUnmounted(() => {
             :aria-selected="activeIndex === index"
             :aria-controls="`showcase-panel-${item.id}`"
             :tabindex="activeIndex === index ? 0 : -1"
-            class="inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all duration-150 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+            class="relative inline-flex items-center gap-2 overflow-hidden rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all duration-200 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
             :class="
               activeIndex === index
-                ? 'border-brand-blue bg-brand-blue text-white shadow-sm'
-                : 'border-slate-200 bg-white text-slate-700 hover:border-brand-blue-border hover:text-brand-navy'
+                ? 'border-brand-blue bg-brand-blue text-white shadow-md shadow-brand-blue/20'
+                : 'border-slate-200 bg-white text-slate-700 hover:-translate-y-0.5 hover:border-brand-blue-border hover:text-brand-navy motion-reduce:transform-none'
             "
             @click="selectTab(index)"
             @keydown="handleTabKeydown($event, index)"
           >
             <AppIcon :name="item.icon" :size="16" />
             <span>{{ t(item.tabKey) }}</span>
+            <span
+              v-if="activeIndex === index && isAutoPlaying && !isHovered && !prefersReducedMotion"
+              :key="`progress-${activeItem.id}`"
+              aria-hidden="true"
+              class="animate-tab-progress absolute right-0 bottom-0 left-0 h-0.5 bg-white/75"
+            />
           </button>
         </div>
 
@@ -151,7 +158,7 @@ onUnmounted(() => {
           v-if="!prefersReducedMotion"
           type="button"
           :aria-label="isAutoPlaying ? t('showcase.pauseLabel') : t('showcase.playLabel')"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-slate-300 hover:text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue cursor-pointer"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-slate-300 hover:text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue cursor-pointer"
           @click="toggleAutoPlay"
         >
           <AppIcon :name="isAutoPlaying ? 'pause' : 'play'" :size="14" />
@@ -160,7 +167,11 @@ onUnmounted(() => {
       </div>
 
       <!-- Animated Feature Preview Panel -->
-      <div class="mt-8 rounded-3xl border border-slate-200 bg-slate-50/75 p-6 sm:p-8 lg:p-10">
+      <div
+        class="mt-8 rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50/90 via-white to-brand-blue-soft/35 p-6 shadow-xs sm:p-8 lg:p-10"
+        @mouseenter="isHovered = true"
+        @mouseleave="isHovered = false"
+      >
         <Transition name="feature-panel" mode="out-in">
           <div
             :id="`showcase-panel-${activeItem.id}`"
@@ -191,7 +202,8 @@ onUnmounted(() => {
                 <li
                   v-for="(bullet, idx) in activeBullets"
                   :key="idx"
-                  class="flex items-start gap-2.5 text-sm font-medium text-slate-700 sm:text-base"
+                  class="animate-row-slide flex items-start gap-2.5 text-sm font-medium text-slate-700 sm:text-base"
+                  :style="{ animationDelay: `${idx * 70}ms` }"
                 >
                   <span
                     class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-green-soft text-brand-green-text"
@@ -203,9 +215,9 @@ onUnmounted(() => {
               </ul>
             </div>
 
-            <!-- Right Interactive UI Card with Subtle Feature Bar Animation -->
+            <!-- Right Interactive UI Card with Subtle Feature Bar & Staggered Row Animation -->
             <div class="lg:col-span-6">
-              <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-md sm:p-6">
+              <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-lg shadow-brand-navy/5 sm:p-6">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                   <div class="flex items-center gap-2.5">
                     <span
@@ -218,7 +230,7 @@ onUnmounted(() => {
                       {{ t(activeItem.previewHeaderKey) }}
                     </span>
                   </div>
-                  <span class="text-xs font-bold text-brand-blue">
+                  <span class="rounded-full bg-brand-blue-soft px-2.5 py-0.5 text-xs font-bold text-brand-blue">
                     {{ t(activeItem.metricValueKey) }}
                   </span>
                 </div>
@@ -243,7 +255,8 @@ onUnmounted(() => {
                   <li
                     v-for="(row, rIdx) in activeItem.rows"
                     :key="rIdx"
-                    class="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/80 px-3.5 py-3"
+                    class="animate-row-slide flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/80 px-3.5 py-3 transition-colors duration-150 hover:border-brand-blue-border/70 hover:bg-white"
+                    :style="{ animationDelay: `${90 + rIdx * 80}ms` }"
                   >
                     <div class="min-w-0">
                       <p class="truncate text-sm font-semibold text-brand-navy">
