@@ -24,13 +24,23 @@ export const createApp = ViteSSG(
 
     if (isClient) {
       router.afterEach((to) => {
-        const w = window as Window & { dataLayer?: Array<Record<string, unknown>> }
-        w.dataLayer = w.dataLayer || []
-        w.dataLayer.push({
-          event: 'page_view',
-          page_path: to.fullPath,
-          page_title: document.title,
-        })
+        const w = window as Window & {
+          dataLayer?: Array<Record<string, unknown>>
+          gtag?: (...args: unknown[]) => void
+        }
+        if (typeof w.gtag === 'function') {
+          w.gtag('event', 'page_view', {
+            page_path: to.fullPath,
+            page_title: document.title,
+          })
+        } else {
+          w.dataLayer = w.dataLayer || []
+          w.dataLayer.push({
+            event: 'page_view',
+            page_path: to.fullPath,
+            page_title: document.title,
+          })
+        }
       })
     }
   },
