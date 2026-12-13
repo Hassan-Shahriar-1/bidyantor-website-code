@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
-import { createHead } from '@unhead/vue/client'
+import { createHead } from '@unhead/vue'
 import App from '@/App.vue'
 import { routes } from '@/router'
 import { createAppI18n } from '@/locales'

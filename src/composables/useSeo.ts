@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { injectHead, useHead, type UseHeadInput } from '@unhead/vue'
+import { injectHead, useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
 import {
   buildCanonicalUrl,
@@ -78,13 +78,21 @@ export interface SyncSeoOptions {
   locale: SupportedLocale
 }
 
+interface SeoHeadState {
+  htmlAttrs?: { lang: string }
+  title?: string
+  meta?: Array<Record<string, string>>
+  link?: Array<Record<string, string>>
+  script?: Array<Record<string, string>>
+}
+
 export function useSeo() {
   const { t } = useI18n()
   const head = injectHead()
-  const headInput = ref<UseHeadInput>({})
+  const headInput = ref<SeoHeadState>({})
 
   if (head) {
-    useHead(headInput)
+    useHead(() => headInput.value)
   }
 
   function syncSeo({ routeName, path, titleKey, descriptionKey, locale }: SyncSeoOptions) {
@@ -105,7 +113,7 @@ export function useSeo() {
     )
 
     if (head) {
-      const links: NonNullable<UseHeadInput['link']> = []
+      const links: Array<Record<string, string>> = []
       if (canonicalUrl) {
         links.push({ rel: 'canonical', href: canonicalUrl })
         for (const alt of buildHreflangAlternates(path)) {
@@ -118,7 +126,7 @@ export function useSeo() {
         }
       }
 
-      const scripts: NonNullable<UseHeadInput['script']> = structuredData
+      const scripts: Array<Record<string, string>> = structuredData
         ? [
             {
               type: 'application/ld+json',
