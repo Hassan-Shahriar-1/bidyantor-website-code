@@ -139,5 +139,3 @@ export function createAppRouter() {
     scrollBehavior,
   })
 }
-
-export const router = createAppRouter()
