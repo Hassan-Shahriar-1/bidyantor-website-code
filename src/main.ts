@@ -1,10 +1,37 @@
-import { createApp } from 'vue'
+import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
-import { router } from './router'
-import { i18n } from './locales'
+import { routes, scrollBehavior } from './router'
+import { createAppI18n, getInitialLocale } from './locales'
 import './styles/main.css'
 
-const app = createApp(App)
-app.use(router)
-app.use(i18n)
-app.mount('#app')
+export const createApp = ViteSSG(
+  App,
+  {
+    routes,
+    scrollBehavior,
+  },
+  ({ app, router, isClient }) => {
+    const initialLocale = isClient ? getInitialLocale() : 'en'
+    const i18n = createAppI18n(initialLocale)
+    app.use(i18n)
+
+    router.beforeEach((to) => {
+      const routeLocale = to.meta.locale
+      if (routeLocale === 'en' || routeLocale === 'bn') {
+        i18n.global.locale.value = routeLocale
+      }
+    })
+
+    if (isClient) {
+      router.afterEach((to) => {
+        const w = window as Window & { dataLayer?: Array<Record<string, unknown>> }
+        w.dataLayer = w.dataLayer || []
+        w.dataLayer.push({
+          event: 'page_view',
+          page_path: to.fullPath,
+          page_title: document.title,
+        })
+      })
+    }
+  },
+)

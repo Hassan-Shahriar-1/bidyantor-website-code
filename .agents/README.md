@@ -163,3 +163,4 @@ Every design doc must specify:
 - `state-engineer`
 - `frontend-test-engineer`
 - `accessibility-auditor`
+- `seo-agent`

@@ -52,8 +52,8 @@ describe('Routing & Bilingual Localization', () => {
     expect(wrapper.find('h1').text()).toContain('Page Not Found')
   })
 
-  it('switches cleanly between EN and Bangla (bn) and updates <html lang>', async () => {
-    const { wrapper } = await mountAppAt('/', 'en')
+  it('switches cleanly between EN and Bangla (bn), updates <html lang>, and navigates to /bn', async () => {
+    const { wrapper, router } = await mountAppAt('/', 'en')
     expect(document.documentElement.getAttribute('lang')).toBe('en')
 
     const bnButton = wrapper.findAll('button').find((b) => b.text().trim() === 'বাংলা')
@@ -61,10 +61,17 @@ describe('Routing & Bilingual Localization', () => {
     await bnButton!.trigger('click')
     await flushPromises()
 
+    expect(router.currentRoute.value.path).toBe('/bn')
     expect(document.documentElement.getAttribute('lang')).toBe('bn')
     expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('bn')
     expect(wrapper.find('h1').text()).toContain('আপনার পুরো শিক্ষাপ্রতিষ্ঠান')
     expect(document.title).toContain('বিদ্যানতর')
+  })
+
+  it('loads Bangla automatically when visiting /bn/pricing directly', async () => {
+    const { wrapper } = await mountAppAt('/bn/pricing', 'en')
+    expect(document.documentElement.getAttribute('lang')).toBe('bn')
+    expect(wrapper.find('h1').text()).toContain('প্রতিষ্ঠানের আকার অনুযায়ী')
   })
 
   it('toggles the mobile navigation drawer with accessible aria-expanded', async () => {

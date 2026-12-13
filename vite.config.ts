@@ -10,6 +10,13 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  ssgOptions: {
+    script: 'async',
+    formatting: 'minify',
+    includedRoutes(paths: string[]) {
+      return paths.filter((p) => !p.includes(':pathMatch'))
+    },
+  },
   test: {
     environment: 'happy-dom',
     globals: true,

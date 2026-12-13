@@ -1,6 +1,8 @@
 import { computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute, useRouter } from 'vue-router'
 import { LOCALE_STORAGE_KEY, type SupportedLocale } from '@/locales'
+import { localizePath } from '@/router'
 
 export function applyDocumentLocale(lang: SupportedLocale) {
   if (typeof document !== 'undefined') {
@@ -11,11 +13,20 @@ export function applyDocumentLocale(lang: SupportedLocale) {
 export function useLocale() {
   const { locale, t } = useI18n()
 
+  let router: ReturnType<typeof useRouter> | null = null
+  let route: ReturnType<typeof useRoute> | null = null
+  try {
+    router = useRouter()
+    route = useRoute()
+  } catch {
+    // Allow useLocale() outside router context
+  }
+
   const currentLocale = computed<SupportedLocale>(() =>
     locale.value === 'bn' ? 'bn' : 'en',
   )
 
-  function setLocale(next: SupportedLocale) {
+  function applyLocaleState(next: SupportedLocale) {
     locale.value = next
     applyDocumentLocale(next)
     if (typeof window !== 'undefined') {
@@ -27,8 +38,26 @@ export function useLocale() {
     }
   }
 
+  function setLocale(next: SupportedLocale) {
+    applyLocaleState(next)
+    if (router && route && route.name !== 'not-found') {
+      const targetPath = localizePath(route.path, next)
+      if (targetPath !== route.path) {
+        void router.push({
+          path: targetPath,
+          query: route.query,
+          hash: route.hash,
+        })
+      }
+    }
+  }
+
   function toggleLocale() {
     setLocale(currentLocale.value === 'en' ? 'bn' : 'en')
+  }
+
+  function localizeRoute(path: string): string {
+    return localizePath(path, currentLocale.value)
   }
 
   function syncDocumentMeta(titleKey?: string, descriptionKey?: string) {
@@ -54,8 +83,10 @@ export function useLocale() {
 
   return {
     currentLocale,
+    applyLocaleState,
     setLocale,
     toggleLocale,
+    localizeRoute,
     syncDocumentMeta,
   }
 }

@@ -7,10 +7,16 @@ import AppButton from '@/components/common/AppButton.vue'
 import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import { buildWhatsappUrl, CONTACT_CONFIG } from '@/data/contact'
+import { useLocale } from '@/composables/useLocale'
 
 const { t } = useI18n()
+const { localizeRoute } = useLocale()
 const route = useRoute()
 const mobileMenuOpen = ref(false)
+
+function isActiveNav(name: string) {
+  return route.name === name || route.name === `bn-${name}`
+}
 
 const navLinks = [
   { to: '/', labelKey: 'nav.home', name: 'home' },
@@ -64,10 +70,10 @@ onUnmounted(() => {
           <RouterLink
             v-for="link in navLinks"
             :key="link.to"
-            :to="link.to"
+            :to="localizeRoute(link.to)"
             class="rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors duration-150 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
             :class="
-              route.name === link.name
+              isActiveNav(link.name)
                 ? 'bg-brand-blue-soft text-brand-blue'
                 : 'text-slate-700 hover:bg-slate-100 hover:text-brand-navy'
             "
@@ -107,10 +113,10 @@ onUnmounted(() => {
           <RouterLink
             v-for="link in navLinks"
             :key="link.to"
-            :to="link.to"
+            :to="localizeRoute(link.to)"
             class="rounded-lg px-3.5 py-2.5 text-sm font-semibold"
             :class="
-              route.name === link.name
+              isActiveNav(link.name)
                 ? 'bg-brand-blue-soft text-brand-blue'
                 : 'text-slate-700 hover:bg-slate-100'
             "
@@ -147,7 +153,7 @@ onUnmounted(() => {
             <ul class="mt-4 space-y-2.5 text-sm">
               <li v-for="link in navLinks" :key="link.to">
                 <RouterLink
-                  :to="link.to"
+                  :to="localizeRoute(link.to)"
                   class="text-slate-300 transition-colors hover:text-white focus:outline-none focus-visible:underline"
                 >
                   {{ t(link.labelKey) }}

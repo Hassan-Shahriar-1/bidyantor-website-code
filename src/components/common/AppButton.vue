@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
+import { useLocale } from '@/composables/useLocale'
+
+const { currentLocale, localizeRoute } = useLocale()
 
 const props = withDefaults(
   defineProps<{
@@ -49,10 +52,27 @@ const classes = computed(() => [
   props.block ? 'w-full' : '',
   props.disabled ? 'opacity-60 pointer-events-none' : '',
 ])
+const resolvedTo = computed<RouteLocationRaw | undefined>(() => {
+  if (!props.to) return undefined
+  if (typeof props.to === 'string') {
+    return localizeRoute(props.to)
+  }
+  if ('path' in props.to && typeof props.to.path === 'string') {
+    return { ...props.to, path: localizeRoute(props.to.path) }
+  }
+  if ('name' in props.to && typeof props.to.name === 'string') {
+    const baseName = props.to.name.startsWith('bn-') ? props.to.name.slice(3) : props.to.name
+    return {
+      ...props.to,
+      name: currentLocale.value === 'bn' ? `bn-${baseName}` : baseName,
+    }
+  }
+  return props.to
+})
 </script>
 
 <template>
-  <RouterLink v-if="to" :to="to" :class="classes">
+  <RouterLink v-if="resolvedTo" :to="resolvedTo" :class="classes">
     <slot />
   </RouterLink>
 
